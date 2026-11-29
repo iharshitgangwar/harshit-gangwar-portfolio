@@ -143,46 +143,6 @@
             <ul class="tags" aria-label="Technologies"><li>React</li><li>Next.js</li><li>Node.js</li><li>Express</li><li>MongoDB</li></ul>
           </article>
         </div>
-
-        <div class="booking-demo" data-reveal>
-          <div class="demo-intro">
-            <p class="eyebrow">Interactive demo</p>
-            <h3>Follow a booking</h3>
-            <p>Explore an example of how a booking moves from the interface through the API to the database.</p>
-            <div class="demo-tabs" role="tablist" aria-label="Booking workflow stages" id="booking-tabs" hidden>
-              <button type="button" role="tab" id="tab-interface" aria-controls="panel-interface" aria-selected="true">Interface</button>
-              <button type="button" role="tab" id="tab-api" aria-controls="panel-api" aria-selected="false" tabindex="-1">REST API</button>
-              <button type="button" role="tab" id="tab-data" aria-controls="panel-data" aria-selected="false" tabindex="-1">Database</button>
-            </div>
-            <p class="demo-note">Illustration with sample data.</p>
-          </div>
-          <div class="demo-stage" id="booking-stage">
-            <div class="demo-route" aria-hidden="true">
-              <span class="demo-track"><span class="demo-progress"></span></span>
-              <span class="demo-stop is-current">UI</span>
-              <span class="demo-stop">API</span>
-              <span class="demo-stop">DB</span>
-            </div>
-            <div class="demo-panel" id="panel-interface" role="tabpanel" aria-labelledby="tab-interface" tabindex="0">
-              <p class="demo-layer">React · Next.js</p>
-              <h4>Select a room</h4>
-              <p>The booking interface shows availability and lets a user choose a room and dates.</p>
-              <div class="demo-sample"><span>Room 204</span><b>Available</b></div>
-            </div>
-            <div class="demo-panel" id="panel-api" role="tabpanel" aria-labelledby="tab-api" tabindex="0" hidden>
-              <p class="demo-layer">Node.js · Express</p>
-              <h4>Check the request</h4>
-              <p>The API validates the booking details and checks availability before saving the request.</p>
-              <div class="demo-sample"><code>POST /bookings</code><b>Validated</b></div>
-            </div>
-            <div class="demo-panel" id="panel-data" role="tabpanel" aria-labelledby="tab-data" tabindex="0" hidden>
-              <p class="demo-layer">Microsoft SQL Server</p>
-              <h4>Save the booking</h4>
-              <p>The booking record is saved, and availability can reflect the new reservation.</p>
-              <div class="demo-sample"><span>Room 204</span><b>Reserved</b></div>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
 

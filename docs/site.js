@@ -29,43 +29,6 @@ if (typeof projectDialog.showModal === 'function') {
   projectDialog.addEventListener('close', () => projectLink?.focus());
 }
 
-const bookingTabs = document.querySelector('#booking-tabs');
-const bookingStage = document.querySelector('#booking-stage');
-const tabs = Array.from(bookingTabs.querySelectorAll('[role="tab"]'));
-const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
-const stops = bookingStage.querySelectorAll('.demo-stop');
-let activeStep = 0;
-
-function selectStep(step) {
-  if (step === activeStep) return;
-  activeStep = step;
-  tabs.forEach((tab, index) => {
-    const selected = index === step;
-    tab.setAttribute('aria-selected', String(selected));
-    tab.tabIndex = selected ? 0 : -1;
-    panels[index].hidden = !selected;
-    stops[index].classList.toggle('is-current', selected);
-    stops[index].classList.toggle('is-complete', index < step);
-  });
-  bookingStage.style.setProperty('--booking-progress', step / (tabs.length - 1));
-  if (!reducedMotion.matches) {
-    window.gsap?.fromTo(panels[step].children, { opacity: 0, y: 7 }, {
-      opacity: 1, y: 0, duration: 0.31, stagger: 0.045, ease: 'power2.out', clearProps: 'opacity,transform', overwrite: true,
-    });
-  }
-}
-
-tabs.forEach((tab, index) => tab.addEventListener('click', () => selectStep(index)));
-bookingTabs.addEventListener('keydown', event => {
-  const destinations = { ArrowLeft: activeStep - 1, ArrowRight: activeStep + 1, Home: 0, End: tabs.length - 1 };
-  if (!Object.hasOwn(destinations, event.key)) return;
-  event.preventDefault();
-  const step = (destinations[event.key] + tabs.length) % tabs.length;
-  selectStep(step);
-  tabs[step].focus();
-});
-bookingTabs.hidden = false;
-
 const copyEmail = document.querySelector('#copy-email');
 const emailLink = document.querySelector('.email');
 const copyStatus = document.querySelector('#copy-status');
