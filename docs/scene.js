@@ -91,6 +91,8 @@ export function mountScene(canvas) {
   const stage = document.querySelector('#hero-visual');
   const frame = canvas.parentElement;
   const toggle = document.querySelector('#motion-toggle');
+  const controls = document.querySelector('#scene-controls');
+  const reset = document.querySelector('#scene-reset');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
   renderer.setClearColor(0x000000, 0);
@@ -104,9 +106,14 @@ export function mountScene(canvas) {
   scene.add(rig);
 
   const pointer = new THREE.Vector2();
+  const view = new THREE.Vector2();
+  const rotationKeys = { ArrowLeft: [0, -0.22], ArrowRight: [0, 0.22], ArrowUp: [-0.18, 0], ArrowDown: [0.18, 0] };
+  let drag;
   let paused = false;
+  let playing = false;
   let visible = true;
   let contextLost = false;
+  let manualFramePending = false;
   let elapsed = 0;
   let lastTime = null;
 
@@ -134,26 +141,74 @@ export function mountScene(canvas) {
   function animate(now) {
     if (lastTime !== null) elapsed += Math.min((now - lastTime) / 1000, 0.05);
     lastTime = now;
-    rig.rotation.y += (pointer.x * 0.32 - rig.rotation.y) * 0.055;
-    rig.rotation.x += (-pointer.y * 0.23 - rig.rotation.x) * 0.055;
+    rig.rotation.y += (view.y + pointer.x * 0.32 - rig.rotation.y) * 0.055;
+    rig.rotation.x += (view.x - pointer.y * 0.23 - rig.rotation.x) * 0.055;
     draw();
   }
 
   function updatePlayback() {
     const canMove = !reducedMotion.matches && !contextLost;
-    const playing = canMove && !paused && visible && !document.hidden;
+    playing = canMove && !paused && visible && !document.hidden;
     lastTime = null;
     renderer.setAnimationLoop(playing ? animate : null);
+    controls.hidden = contextLost;
+    frame.tabIndex = contextLost ? -1 : 0;
     toggle.hidden = !canMove;
     toggle.textContent = paused ? 'Play animation' : 'Pause animation';
   }
 
-  stage.addEventListener('pointermove', event => {
+  function rotateView(pitch, yaw) {
+    view.x = THREE.MathUtils.clamp(view.x + pitch, -1.05, 1.05);
+    view.y += yaw;
+    pointer.set(0, 0);
+    rig.rotation.set(view.x, view.y, 0);
+    if (playing || contextLost || manualFramePending) return;
+    manualFramePending = true;
+    requestAnimationFrame(() => {
+      manualFramePending = false;
+      if (!playing && !contextLost) draw();
+    });
+  }
+
+  function resetView() {
+    view.set(0, 0);
+    elapsed = 0;
+    rotateView(0, 0);
+  }
+
+  frame.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    drag = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    frame.setPointerCapture(event.pointerId);
+    frame.classList.add('is-dragging');
+    frame.focus({ preventScroll: true });
+  });
+  frame.addEventListener('pointermove', event => {
+    if (drag?.id === event.pointerId) {
+      rotateView((event.clientY - drag.y) * 0.009, (event.clientX - drag.x) * 0.009);
+      drag.x = event.clientX;
+      drag.y = event.clientY;
+      return;
+    }
     if (event.pointerType === 'touch') return;
-    const bounds = stage.getBoundingClientRect();
+    const bounds = frame.getBoundingClientRect();
     pointer.set((event.clientX - bounds.left) / bounds.width - 0.5, (event.clientY - bounds.top) / bounds.height - 0.5);
   });
-  stage.addEventListener('pointerleave', () => pointer.set(0, 0));
+  frame.addEventListener('lostpointercapture', () => {
+    drag = undefined;
+    frame.classList.remove('is-dragging');
+  });
+  frame.addEventListener('pointerleave', () => pointer.set(0, 0));
+  frame.addEventListener('keydown', event => {
+    if (event.key === 'Home') {
+      event.preventDefault();
+      resetView();
+    } else if (Object.hasOwn(rotationKeys, event.key)) {
+      event.preventDefault();
+      rotateView(...rotationKeys[event.key]);
+    }
+  });
+  reset.addEventListener('click', resetView);
   toggle.addEventListener('click', () => {
     paused = !paused;
     updatePlayback();

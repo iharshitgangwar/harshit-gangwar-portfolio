@@ -43,11 +43,17 @@
           </div>
         </div>
         <div class="hero-visual" id="hero-visual">
-          <div class="scene-frame" aria-hidden="true">
-            <div class="scene-fallback"></div>
-            <canvas id="hero-canvas"></canvas>
+          <div class="scene-frame" role="group" aria-label="Interactive 3D sculpture" aria-describedby="scene-instructions">
+            <div class="scene-fallback" aria-hidden="true"></div>
+            <canvas id="hero-canvas" aria-hidden="true"></canvas>
           </div>
-          <button id="motion-toggle" class="motion-toggle" type="button" hidden>Pause animation</button>
+          <div class="scene-controls" id="scene-controls" hidden>
+            <p id="scene-instructions">Drag to rotate<span class="sr-only"> or focus the sculpture and use the arrow keys. Press Home to reset the view.</span></p>
+            <div>
+              <button id="scene-reset" class="motion-toggle" type="button">Reset view</button>
+              <button id="motion-toggle" class="motion-toggle" type="button" hidden>Pause animation</button>
+            </div>
+          </div>
         </div>
       </div>
       <div class="shell hero-footer">
@@ -108,20 +114,74 @@
         <div class="project-notes" id="project-notes">
           <article id="rental-details">
             <h3>Property &amp; Rental Management</h3>
-            <p>I worked on booking and room availability features as well as tenant, lease, rent, and deposit workflows. My contributions included REST APIs, access permissions, and data-processing logic for daily rental operations.</p>
-            <p>I also contributed to booking data migration and reconciliation and helped synchronize room availability.</p>
+            <p>The platform supported daily rental operations, from checking room availability to managing tenants, leases, rent schedules, and deposits.</p>
+            <dl class="contributions">
+              <div><dt>Application workflows</dt><dd>Built and maintained features for bookings and room availability, alongside tenant and lease workflows.</dd></div>
+              <div><dt>API and permissions</dt><dd>Worked on REST APIs, role-based access, and data-processing logic that supported the frontend workflows.</dd></div>
+              <div><dt>Data migration</dt><dd>Helped migrate and reconcile booking records and synchronize room availability.</dd></div>
+            </dl>
             <ul class="tags" aria-label="Technologies"><li>React</li><li>Next.js</li><li>Node.js</li><li>Express</li><li>SQL Server</li><li>Redis</li></ul>
           </article>
           <article id="integration-details">
             <h3>Business Platform Integrations</h3>
-            <p>I worked on integrations for HubSpot custom objects and Xero reconciliation. I mapped and validated the data exchanged through APIs, handled errors, and investigated issues across connected systems.</p>
+            <p>Worked on third-party integrations that supported CRM workflows and financial reconciliation.</p>
+            <dl class="contributions">
+              <div><dt>HubSpot CRM</dt><dd>Worked with custom objects and mapped application data to fields expected by the CRM integration.</dd></div>
+              <div><dt>Xero</dt><dd>Supported financial reconciliation workflows and validated data used across the integration.</dd></div>
+              <div><dt>Troubleshooting</dt><dd>Handled API errors and investigated data differences across connected systems.</dd></div>
+            </dl>
             <ul class="tags" aria-label="Technologies"><li>Node.js</li><li>Express</li><li>REST APIs</li><li>SQL Server</li><li>HubSpot</li><li>Xero</li></ul>
           </article>
           <article id="dashboard-details">
             <h3>Internal Management Applications</h3>
-            <p>I developed responsive dashboards and reusable UI components for internal business workflows. I also built backend APIs and implemented user management, authentication, and role-based permissions.</p>
+            <p>Built features for internal web applications used to support business and operations workflows.</p>
+            <dl class="contributions">
+              <div><dt>Dashboards and components</dt><dd>Developed responsive dashboards and reusable UI components in React and Next.js.</dd></div>
+              <div><dt>Backend APIs</dt><dd>Connected frontend workflows to Node.js and Express APIs and worked with MongoDB for application data.</dd></div>
+              <div><dt>User access</dt><dd>Implemented user management, authentication, and role-based access for different teams.</dd></div>
+            </dl>
             <ul class="tags" aria-label="Technologies"><li>React</li><li>Next.js</li><li>Node.js</li><li>Express</li><li>MongoDB</li></ul>
           </article>
+        </div>
+
+        <div class="booking-demo" data-reveal>
+          <div class="demo-intro">
+            <p class="eyebrow">Interactive demo</p>
+            <h3>Follow a booking</h3>
+            <p>Explore an example of how a booking moves from the interface through the API to the database.</p>
+            <div class="demo-tabs" role="tablist" aria-label="Booking workflow stages" id="booking-tabs" hidden>
+              <button type="button" role="tab" id="tab-interface" aria-controls="panel-interface" aria-selected="true">Interface</button>
+              <button type="button" role="tab" id="tab-api" aria-controls="panel-api" aria-selected="false" tabindex="-1">REST API</button>
+              <button type="button" role="tab" id="tab-data" aria-controls="panel-data" aria-selected="false" tabindex="-1">Database</button>
+            </div>
+            <p class="demo-note">Illustration with sample data.</p>
+          </div>
+          <div class="demo-stage" id="booking-stage">
+            <div class="demo-route" aria-hidden="true">
+              <span class="demo-track"><span class="demo-progress"></span></span>
+              <span class="demo-stop is-current">UI</span>
+              <span class="demo-stop">API</span>
+              <span class="demo-stop">DB</span>
+            </div>
+            <div class="demo-panel" id="panel-interface" role="tabpanel" aria-labelledby="tab-interface" tabindex="0">
+              <p class="demo-layer">React · Next.js</p>
+              <h4>Select a room</h4>
+              <p>The booking interface shows availability and lets a user choose a room and dates.</p>
+              <div class="demo-sample"><span>Room 204</span><b>Available</b></div>
+            </div>
+            <div class="demo-panel" id="panel-api" role="tabpanel" aria-labelledby="tab-api" tabindex="0" hidden>
+              <p class="demo-layer">Node.js · Express</p>
+              <h4>Check the request</h4>
+              <p>The API validates the booking details and checks availability before saving the request.</p>
+              <div class="demo-sample"><code>POST /bookings</code><b>Validated</b></div>
+            </div>
+            <div class="demo-panel" id="panel-data" role="tabpanel" aria-labelledby="tab-data" tabindex="0" hidden>
+              <p class="demo-layer">Microsoft SQL Server</p>
+              <h4>Save the booking</h4>
+              <p>The booking record is saved, and availability can reflect the new reservation.</p>
+              <div class="demo-sample"><span>Room 204</span><b>Reserved</b></div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -150,6 +210,15 @@
         <div class="history" data-reveal>
           <div><p class="eyebrow">Experience</p><h3>Software Engineer</h3><p>Noseberry Digitals · Jul 2023 – Nov 2026</p></div>
           <div><p class="eyebrow">Education</p><h3>B.Tech in Computer Science Engineering</h3><p>Rakshpal Bahadur College of Engineering &amp; Technology, Bareilly · 2020</p></div>
+          <div>
+            <p class="eyebrow">Certifications and training</p>
+            <ul class="training-list">
+              <li>Node.js, Express, MongoDB &amp; More: The Complete Bootcamp (Udemy)</li>
+              <li>The Ultimate React Course 2024: React, Next.js, Redux &amp; More (Udemy)</li>
+              <li>Google Data Analytics Professional Certificate (Coursera)</li>
+              <li>Big Data Analytics with Python (NIELIT)</li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
