@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Harshit Gangwar, Software Engineer. Full-stack web applications, REST APIs, and platform integrations with React, Next.js, and Node.js.">
+  <meta property="og:title" content="Harshit Gangwar — Software Engineer">
+  <meta property="og:description" content="Selected work in full-stack web development, REST APIs, and business platform integrations.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://harshit-gangwar-portfolio.quartztulip32.chatgpt.site">
+  <meta name="theme-color" content="#101510">
+  <title>Harshit Gangwar — Software Engineer</title>
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="vendor/gsap.min.js"></script>
+  <script defer src="vendor/ScrollTrigger.min.js"></script>
+  <script defer src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header">
+    <div class="shell topbar">
+      <a class="brand" href="#home" aria-label="Harshit Gangwar home"><span aria-hidden="true">HG<span>.</span></span></a>
+      <nav aria-label="Main navigation">
+        <a href="#work">Work</a>
+        <a href="#skills">Skills</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="resume-link" href="assets/Harshit_Gangwar_Resume.pdf" download>Download CV</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="shell hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow hero-item"><span class="status-line" aria-hidden="true"></span>Software Engineer</p>
+          <h1 id="hero-title" class="hero-item">Harshit <span>Gangwar.</span></h1>
+          <p class="hero-description hero-item">I build full-stack web applications, from the interface people use to the APIs and data that power it.</p>
+          <div class="hero-actions hero-item">
+            <a class="button button-primary" href="#work">Explore my work</a>
+            <a class="button button-outline" href="#contact">Get in touch</a>
+          </div>
+        </div>
+        <div class="hero-visual" id="hero-visual">
+          <div class="scene-frame" aria-hidden="true">
+            <div class="scene-fallback"></div>
+            <canvas id="hero-canvas"></canvas>
+          </div>
+          <button id="motion-toggle" class="motion-toggle" type="button" hidden>Pause animation</button>
+        </div>
+      </div>
+      <div class="shell hero-footer">
+        <span>Greater Noida, India</span>
+        <span>React · Next.js · Node.js</span>
+        <div><a href="https://github.com/iharshitgangwar">GitHub</a><a href="https://www.linkedin.com/in/iharshitgangwar">LinkedIn</a></div>
+      </div>
+    </section>
+
+    <section class="light section" id="work" aria-labelledby="work-title">
+      <div class="shell">
+        <div class="section-top" data-reveal>
+          <div><p class="eyebrow">Noseberry Digitals</p><h2 id="work-title">Selected work</h2></div>
+          <p>A look at the product features and integrations I worked on as a Software Engineer.</p>
+        </div>
+        <div class="projects">
+          <article class="project" data-reveal>
+            <div class="project-art rental-art" aria-hidden="true">
+              <div class="art-window">
+                <div class="art-top"><b>Room availability</b><span></span></div>
+                <div class="calendar-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              </div>
+            </div>
+            <div class="project-content">
+              <h3>Property &amp; Rental Management</h3>
+              <p>Built features for bookings, room availability, tenants, leases, rent schedules, and security deposits.</p>
+              <ul class="tags" aria-label="Technologies"><li>Next.js</li><li>Node.js</li><li>SQL Server</li></ul>
+              <a class="details-link" href="#rental-details" data-project>View project details</a>
+            </div>
+          </article>
+          <article class="project" data-reveal>
+            <div class="project-art integration-art" aria-hidden="true">
+              <div class="integration-flow"><div>HubSpot</div><span></span><div class="api-node">REST API</div><span></span><div>Xero</div></div>
+            </div>
+            <div class="project-content">
+              <h3>Business Platform Integrations</h3>
+              <p>Worked on HubSpot CRM custom objects and supported financial reconciliation workflows in Xero.</p>
+              <ul class="tags" aria-label="Technologies"><li>REST APIs</li><li>HubSpot</li><li>Xero</li></ul>
+              <a class="details-link" href="#integration-details" data-project>View project details</a>
+            </div>
+          </article>
+          <article class="project" data-reveal>
+            <div class="project-art dashboard-art" aria-hidden="true">
+              <div class="art-window">
+                <div class="art-top"><b>Internal dashboard</b><span></span></div>
+                <div class="fake-dashboard"><div class="fake-nav"><i></i><i></i><i></i></div><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+              </div>
+            </div>
+            <div class="project-content">
+              <h3>Internal Management Applications</h3>
+              <p>Developed responsive dashboards, reusable components, and role-based access for internal teams.</p>
+              <ul class="tags" aria-label="Technologies"><li>React</li><li>Express</li><li>MongoDB</li></ul>
+              <a class="details-link" href="#dashboard-details" data-project>View project details</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="project-notes" id="project-notes">
+          <article id="rental-details">
+            <h3>Property &amp; Rental Management</h3>
+            <p>I worked on booking and room availability features as well as tenant, lease, rent, and deposit workflows. My contributions included REST APIs, access permissions, and data-processing logic for daily rental operations.</p>
+            <p>I also contributed to booking data migration and reconciliation and helped synchronize room availability.</p>
+            <ul class="tags" aria-label="Technologies"><li>React</li><li>Next.js</li><li>Node.js</li><li>Express</li><li>SQL Server</li><li>Redis</li></ul>
+          </article>
+          <article id="integration-details">
+            <h3>Business Platform Integrations</h3>
+            <p>I worked on integrations for HubSpot custom objects and Xero reconciliation. I mapped and validated the data exchanged through APIs, handled errors, and investigated issues across connected systems.</p>
+            <ul class="tags" aria-label="Technologies"><li>Node.js</li><li>Express</li><li>REST APIs</li><li>SQL Server</li><li>HubSpot</li><li>Xero</li></ul>
+          </article>
+          <article id="dashboard-details">
+            <h3>Internal Management Applications</h3>
+            <p>I developed responsive dashboards and reusable UI components for internal business workflows. I also built backend APIs and implemented user management, authentication, and role-based permissions.</p>
+            <ul class="tags" aria-label="Technologies"><li>React</li><li>Next.js</li><li>Node.js</li><li>Express</li><li>MongoDB</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="light skills-section section" id="skills" aria-labelledby="skills-title">
+      <div class="shell" data-reveal>
+        <div class="section-top"><div><h2 id="skills-title">Technical skills</h2></div></div>
+        <dl class="skill-grid">
+          <div><dt>Frontend</dt><dd>JavaScript, React, Next.js, HTML, CSS, Tailwind CSS</dd></div>
+          <div><dt>Backend &amp; APIs</dt><dd>Node.js, Express, REST APIs, authentication, role-based access</dd></div>
+          <div><dt>Databases &amp; Cache</dt><dd>MongoDB, Microsoft SQL Server, MySQL, Redis</dd></div>
+          <div><dt>Integrations</dt><dd>HubSpot CRM, Xero, third-party APIs, data mapping and validation</dd></div>
+          <div><dt>Performance</dt><dd>Server-side rendering, static site generation, critical CSS, caching</dd></div>
+          <div><dt>Tools &amp; Deployment</dt><dd>Git, GitHub, Postman, npm, Docker, Nginx, PM2, Ubuntu</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="about section" id="about" aria-labelledby="about-title">
+      <div class="shell about-grid">
+        <div data-reveal>
+          <h2 id="about-title">About me</h2>
+          <p>I’m a software engineer with over three years of experience building and supporting web applications. Working at a startup taught me to deliver features quickly, get feedback, and improve them as requirements became clearer.</p>
+          <p>At Noseberry Digitals, I worked with product, design, and client teams from requirements through delivery and production support. I enjoy connecting the details across the stack, whether that means improving a React interface, tracing an API issue, or getting data to sync reliably.</p>
+        </div>
+        <div class="history" data-reveal>
+          <div><p class="eyebrow">Experience</p><h3>Software Engineer</h3><p>Noseberry Digitals · Jul 2023 – Nov 2026</p></div>
+          <div><p class="eyebrow">Education</p><h3>B.Tech in Computer Science Engineering</h3><p>Rakshpal Bahadur College of Engineering &amp; Technology, Bareilly · 2020</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact section" id="contact" aria-labelledby="contact-title">
+      <div class="shell contact-layout" data-reveal>
+        <div><h2 id="contact-title">Let’s talk.</h2><p>Have a web application, integration, or engineering role in mind? Send me a message.</p></div>
+        <div class="contact-actions">
+          <a class="email" href="mailto:meharshitgangwar@outlook.com">meharshitgangwar@outlook.com</a>
+          <div><button class="button button-outline" id="copy-email" type="button" hidden>Copy email</button><a class="button button-outline" href="https://www.linkedin.com/in/iharshitgangwar">LinkedIn</a></div>
+          <p class="copy-status" id="copy-status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell footer"><p>Harshit Gangwar</p><a href="#home">Back to top</a></footer>
+
+  <dialog class="project-dialog" id="project-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-inner">
+      <button class="dialog-close" type="button" aria-label="Close project details">×</button>
+      <p class="eyebrow">Noseberry Digitals</p>
+      <div id="dialog-content"></div>
+    </div>
+  </dialog>
+</body>
+</html>
